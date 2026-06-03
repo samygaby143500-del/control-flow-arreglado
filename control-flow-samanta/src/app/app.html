@@ -1,0 +1,72 @@
+<div>
+  <h3>Login</h3>
+
+  @if (usuarioLogueado) {
+   <p>Bienvenido</p>
+   <button (click)="logout()">cerrar sesion</button>
+
+  }@else {
+   <p>Inicia sesion</p>
+   <button  (click)="login()">Iniciar sesion</button>
+
+  }
+
+</div>
+
+<hr>
+
+<div>
+
+ <h3>Lista productos</h3>
+ <button (click)="vaciarLista()">Vaciar Lista</button>
+ <br><br>
+
+</div>
+
+<input [(ngModel)]="busqueda" placeholder="Buscá un producto ...">
+
+<p>Estás buscando: {{ busqueda }}</p>
+
+<p>{{ productoF.length }} resultados</p>
+
+  @for (p of productoF; track p.id; let i = $index, last = $last) {
+     <p>{{ i + 1 }}. {{ p.nombre }}  --> {{p.precio}}</p>
+      @if (last) { <p>— Fin de la lista —</p> }
+
+  }@empty{
+    <p>No hay productos disponibles</p>
+
+  }
+
+<div>
+  <select [(ngModel)]="categorias"  >
+    <option value="electronica">electronica</option>
+    <option value="frutas">frutas</option>
+    <option value="bebida">bebida</option>
+    <option value="lectura">lectura</option>
+  </select>
+
+  @switch (categorias) {
+
+@case ('electronica') {
+<p>electronica --> 💻</p>
+}
+
+@case ('frutas') {
+<p>frutas --> 🍎</p>
+}
+
+@case ('bebida') {
+<p>bebida --> 🍵</p>
+}
+
+@case ('lectura') {
+<p>lectura --> 📖</p>
+}
+
+@default {
+<p>..otro</p>
+}
+
+}
+</div>
